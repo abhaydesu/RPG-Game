@@ -1,23 +1,19 @@
-#Game Design Doc
+# To Do List
 
-## Objective
-
-- Game Type: Isometric RPG
-- Art Style: Low-poly Style
-- Game map: Grid-based movement
-
-## Features
-- procedural dungeons
-- turn-based combat
-- enemies/monsters (AI)
-- Inventory / Loot
-- Weapons (procedural?)
-- Quests
-- NPCs
-- Town
-- Character Stats / Classes
-
-## Development 
-- Start simple
-- Build layer by layer
-- Focus on gameplay first, graphics and polish and optimization come later
+- [ ] World
+    - [x] Terrain - Flat plane
+    - [x] Trees
+    - [x] Rocks 
+    - [x] Bushes
+    - [x] Prevent trees/rocks/bushes from intersecting from each other
+    - [x] Add controls to UI for the world
+- [ ] Player Character
+    - [ ] Draw character on the screen
+    - [ ] Point and click controls
+    - [ ] Navigation (ignoore obstacles)
+        -[ ] A* algorithm
+    - [ ] Improve Navigation (obstacle avoidance)
+- [ ] Enemies
+    - [ ] Draw enemies on screen (static)
+    - [ ] Patrol
+    - [ ] Combat

@@ -1,8 +1,9 @@
 import * as THREE from "three";
-import Stats from 'stats.js';
+import Stats from "stats.js";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
 import GUI from "lil-gui";
- 
+import { World } from "./world";
+
 const gui = new GUI();
 const stats = new Stats();
 document.body.appendChild(stats.dom);
@@ -10,6 +11,7 @@ document.body.appendChild(stats.dom);
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setAnimationLoop(animate);
+renderer.setPixelRatio(devicePixelRatio);
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -21,7 +23,11 @@ const camera = new THREE.PerspectiveCamera(
 );
 const controls = new OrbitControls(camera, renderer.domElement);
 
+const world = new World(10, 10);
+scene.add(world);
+
 const sun = new THREE.DirectionalLight();
+sun.intensity = 3;
 sun.position.set(1, 2, 3);
 scene.add(sun);
 
@@ -29,15 +35,8 @@ const ambient = new THREE.AmbientLight();
 ambient.intensity = 0.5;
 scene.add(ambient);
 
-const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshStandardMaterial({ color: 0x00ff00 });
-const cube = new THREE
-.Mesh(geometry, material);
-scene.add(cube);
-
-camera.position.z = 5;
+camera.position.set(10, 2, 10);
 controls.update();
-
 
 function animate() {
   stats.begin();
@@ -48,12 +47,16 @@ function animate() {
   stats.end();
 }
 
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth ,window.innerHeight)
-})
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
 
-const folder = gui.addFolder('cube');
-folder.add(cube.position, 'x', -2, 2, 0.1).name('X Position');
-folder.addColor(cube.material, 'color');
+const worldFolder = gui.addFolder("World");
+worldFolder.add(world, "height", 1, 20, 1).name("Height");
+worldFolder.add(world, "width", 1, 20, 1).name("Width");
+worldFolder.add(world, "treeCount", 1, 100, 1).name("Tree Count");
+worldFolder.add(world, "rockCount", 1, 100, 1).name("Rock Count");
+worldFolder.add(world, "bushCount", 1, 100, 1).name("Bush Count");
+worldFolder.add(world, "generate").name("Generate");
